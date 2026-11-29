@@ -15,7 +15,7 @@ export class ErrorValidacion extends Error {
     this.campo = campo;
   }
 }
-// 1A: si no es string o tiene pocos caracteres tras trim(), lanzar ErrorValidacion(campo, mensaje).
+// Si no es string o tiene pocos caracteres tras trim(), lanzar ErrorValidacion(campo, mensaje).
 function exigirTexto(campo, valor, longitudMinima = 2) {
   if (typeof valor !== 'string' || valor.trim().length < longitudMinima) {
     throw new ErrorValidacion(campo, `${campo} necesita ${longitudMinima}` );
@@ -23,7 +23,7 @@ function exigirTexto(campo, valor, longitudMinima = 2) {
   
 }
 
-//  1B: typeof number, Number.isFinite(valor) y valor >= 0.
+//  typeof number, Number.isFinite(valor) y valor >= 0.
 function exigirNumeroNoNegativo(campo, valor) {
   if (typeof valor !== 'number'|| !Number.isFinite(valor) || valor < 0 ) {
     throw new ErrorValidacion(campo, `${campo} el valor deber ser un número >= 0`);
@@ -31,14 +31,14 @@ function exigirNumeroNoNegativo(campo, valor) {
 }
 
 
-// 1C: Number.isInteger(valor) y valor > 0.
+// Number.isInteger(valor) y valor > 0.
 function exigirEnteroPositivo(campo, valor) {
   if (!Number.isInteger(valor) || valor <= 0){
       throw new ErrorValidacion(campo, `${campo} debe ser entero > 0`);
   }
 }
 
-// 1D: Number.isInteger(valor) y valor >= 0.
+// Number.isInteger(valor) y valor >= 0.
 function exigirEnteroNoNegativo(campo, valor) {
   if(!Number.isInteger(valor) || valor < 0) {
     throw new ErrorValidacion(campo, `${campo} debe ser entero >= 0`);
@@ -69,9 +69,13 @@ export class Producto {
 
   get sku() { return this.#sku; }
   get nombre() { return this.#nombre; }
+  
+  // Validar con exigirTexto y guardar valor.trim().
   set nombre(valor) {
-    // TODO 2D: validar con exigirTexto y guardar valor.trim().
+    exigirTexto('nombre', valor)
+    this.#nombre = valor.trim();
   }
+  
   get precio() { return this.#precio; }
   set precio(valor) {
     // TODO 2E: validar ANTES de guardar.
