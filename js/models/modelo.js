@@ -59,8 +59,12 @@ export class Producto {
 
     // Validar stock y guardar #stock.
     exigirEnteroNoNegativo('stock', stock);
-    
-    // TODO 2B: asignar this.nombre y this.precio para pasar por los setters.
+
+    // Asignar this.nombre y this.precio para pasar por los setters.
+    this.#sku = sku;
+    this.nombre = nombre;
+    this.precio = precio;
+    this.#stock = stock;
   }
 
   get sku() { return this.#sku; }
