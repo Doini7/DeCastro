@@ -95,9 +95,13 @@ export class Producto {
     this.#stock += cantidad;
   }
 
+  // Validar; si no hay stock, ErrorValidacion('stock', mensaje); si hay, restar.
   retirar(cantidad) {
-    // TODO 2H: validar; si no hay stock, ErrorValidacion('stock', mensaje); si hay, restar.
+    exigirEnteroNoNegativo('cantidad', cantidad)
+    if(!this.hayStock(cantidad)) throw new ErrorValidacion('stock', "Stock insuficiente")    
+    this.#stock -= cantidad;
   }
+
   precioConIVA() {
     // TODO 2I: redondear(precio * (1 + CONFIG.iva)).
   }
