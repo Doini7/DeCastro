@@ -206,9 +206,12 @@ export class Carrito {
         cantidad
     }));
   }
+  
   get unidades() {
-    // TODO 4G: reduce sumando cantidades.
-    return 0;
+    // Reduce sumando cantidades.
+    return this.#lineas.reduce(
+        (acumulador, linea) => acumulador + linea.cantidad, 0
+    );
   }
   get total() {
     // TODO 4H: reduce con producto.precioConIVA() * cantidad y redondear.
