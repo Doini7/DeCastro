@@ -182,8 +182,16 @@ export class Carrito {
 
     linea ? linea.cantidad = cantidadTotal : this.#lineas.push({ producto, cantidad });
   }
+
   quitar(sku) {
-    // TODO 4D: findIndex y splice; si no existe, ErrorValidacion('sku', mensaje).
+    // findIndex y splice; si no existe, ErrorValidacion('sku', mensaje).
+    const indice = this.#lineas.findIndex(linea => linea.producto.sku === sku);
+
+    if (indice === -1) {
+        throw new ErrorValidacion("sku", "Producto no encontrado");
+    }
+
+    this.#lineas.splice(indice, 1);
   }
   vaciar() {
     // TODO 4E: dejar #lineas vacío.
