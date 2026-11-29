@@ -135,7 +135,7 @@ export class ProductoRebajado extends Producto {
     if(typeof descuento !== 'number' || !Number.isFinite(descuento) || descuento > CONFIG.descuentoMaximo || descuento <= 0) {
       throw new ErrorValidacion("descuento", "El descuento no es valido")
     }
-    
+
     this.#descuento = descuento;
   }
 
@@ -146,7 +146,7 @@ export class ProductoRebajado extends Producto {
   }
 
   resumen() {
-    return `${super.resumen()} - Descuento: ${this.#descuento}%`
+    return `${super.resumen()} - Descuento: ${this.#descuento  * 100 }%`
   }
 
   toJSON() {
