@@ -138,9 +138,11 @@ export class ProductoRebajado extends Producto {
   }
 
   get descuento() { return this.#descuento; }
+  
   precioConIVA() {
-    // TODO 3B: redondear(super.precioConIVA() * (1 - this.#descuento)).
+    redondear(super.precioConIVA() * (1 - this.#descuento));
   }
+  
   resumen() {
     // TODO 3C: ampliar super.resumen() con [-15 %] (según descuento).
   }

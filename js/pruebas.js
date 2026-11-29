@@ -27,8 +27,8 @@ import {
   ProductoRebajado,
   construirCatalogo,
   crearProducto,
-} from "./modelo/modelo.js";
-import { DATOS_API } from "./modelo/datos.js";
+} from "./models/modelo.js";
+import { DATOS_API } from "./models/datos.js";
 
 // Fábricas de apoyo: evitan repetir los mismos datos en cada prueba.
 const crearBalon = (extra = {}) =>
