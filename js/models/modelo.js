@@ -112,8 +112,14 @@ export class Producto {
     return `${this.#nombre}(${this.#sku}) ${formatearMoneda(this.precioConIVA())}`
   }
 
+  // 2K: devolver objeto literal con sku, nombre, precio y stock.
   toJSON() {
-    // TODO 2K: devolver objeto literal con sku, nombre, precio y stock.
+    return {
+      sku: this.#sku,
+      nombre: this.#nombre,
+      precio: this.#precio,
+      stock: this.#stock
+    }
   }
 }
 
