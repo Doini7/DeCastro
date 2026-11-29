@@ -106,10 +106,12 @@ export class Producto {
   precioConIVA() {
     return redondear(this.#precio * (1 + CONFIG.iva))
   }
-  
+
+  // Devolver texto con nombre, sku y formatearMoneda(this.precioConIVA()).
   resumen() {
-    // TODO 2J: devolver texto con nombre, sku y formatearMoneda(this.precioConIVA()).
+    return `${this.#nombre}(${this.#sku}) ${formatearMoneda(this.precioConIVA())}`
   }
+
   toJSON() {
     // TODO 2K: devolver objeto literal con sku, nombre, precio y stock.
   }
