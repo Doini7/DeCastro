@@ -289,8 +289,31 @@ export function construirCatalogo(registrosApi) {
   const validos = [];
   const rechazados = [];
   const skusVistos = new Set();
-  // TODO 5D: recorrer con forEach((registro, indice) => {...}).
-  // TODO 5E: try/catch DENTRO; crearProducto, detectar duplicados, guardar válido.
-  // TODO 5F: si ErrorValidacion, push {indice, sku, motivo}; si otro error, throw error.
+  // Recorrer con forEach((registro, indice) => {...}).
+  //try/catch DENTRO; crearProducto, detectar duplicados, guardar válido.
+  // Si ErrorValidacion, push {indice, sku, motivo}; si otro error, throw error.
+  registrosApi.forEach((registro, indice) => {
+    try {
+      const producto = crearProducto(registro);
+
+      if (skusVistos.has(producto.sku)) {
+          throw new ErrorValidacion("sku", "SKU duplicado");
+      }
+
+      skusVistos.add(producto.sku);
+      validos.push(producto);
+    } catch (error) {
+        if (error instanceof ErrorValidacion) {
+            rechazados.push({
+                indice,
+                sku: registro?.sku,
+                motivo: error.message
+            });
+        } else {
+            throw error;
+        }
+        }
+  });
+  
   return { validos, rechazados };
 }
