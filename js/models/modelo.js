@@ -159,11 +159,20 @@ export class ProductoRebajado extends Producto {
 export class Carrito {
   #lineas = [];
   #buscarLinea(sku) {
-    // TODO 4A: find sobre #lineas, comparando producto.sku.
+    // Find sobre #lineas, comparando producto.sku.
     return this.#lineas.find(linea => linea.producto.sku === sku);
   }
+
   agregar(producto, cantidad = 1) {
-    // TODO 4B: validar instanceof Producto y cantidad positiva.
+    // Validar instanceof Producto y cantidad positiva.
+    if (!(producto instanceof Producto)) {
+        throw new ErrorValidacion("producto", "Producto no válido");
+    }
+
+    if (!exigirEnteroPositivo(cantidad)) {
+        throw new ErrorValidacion("cantidad", "Cantidad no válida");
+    }
+    
     // TODO 4C: sumar cantidad existente, comprobar stock TOTAL, actualizar o push.
   }
   quitar(sku) {
