@@ -112,7 +112,7 @@ export class Producto {
     return `${this.#nombre}(${this.#sku}) ${formatearMoneda(this.precioConIVA())}`
   }
 
-  // 2K: devolver objeto literal con sku, nombre, precio y stock.
+  // Devolver objeto literal con sku, nombre, precio y stock.
   toJSON() {
     return {
       sku: this.#sku,
@@ -128,8 +128,15 @@ export class ProductoRebajado extends Producto {
   #descuento;
   constructor(datos) {
     super(datos);
-    // TODO 3A: validar descuento > 0 y <= CONFIG.descuentoMaximo, finito; guardar #descuento.
+
+    const {descuento} = datos
+
+    // Validar descuento > 0 y <= CONFIG.descuentoMaximo, finito; guardar #descuento.
+    if(typeof descuento !== 'number' || !Number.isFinite(descuento) || descuento > CONFIG.descuentoMaximo || descuento <= 0) {
+      throw new ErrorValidacion("descuento", "El descuento no es valido")
+    }
   }
+
   get descuento() { return this.#descuento; }
   precioConIVA() {
     // TODO 3B: redondear(super.precioConIVA() * (1 - this.#descuento)).
