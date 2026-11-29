@@ -78,14 +78,15 @@ export class Producto {
     this.#nombre = valor.trim();
   }
   
-  //2E: validar ANTES de guardar.
+  // Validar ANTES de guardar.
   set precio(valor) {
     exigirNumeroNoNegativo('precio', valor);
     this.#precio = valor;
   }
   
+  // Devolver booleano comparando cantidad y #stock.
   hayStock(cantidad = 1) {
-    // TODO 2F: devolver booleano comparando cantidad y #stock.
+    return cantidad <= this.#stock
   }
   reponer(cantidad) {
     // TODO 2G: validar entero positivo y aumentar #stock.
