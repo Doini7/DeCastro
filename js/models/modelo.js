@@ -15,11 +15,14 @@ export class ErrorValidacion extends Error {
     this.campo = campo;
   }
 }
+// 1A: si no es string o tiene pocos caracteres tras trim(), lanzar ErrorValidacion(campo, mensaje).
 function exigirTexto(campo, valor, longitudMinima = 2) {
-  // TODO 1A: si no es string o tiene pocos caracteres tras trim(), lanzar ErrorValidacion(campo, mensaje).
+  if (typeof valor !== 'string' || valor.trim().length < longitudMinima) {
+    throw new ErrorValidacion(campo, `${campo} necesita ${longitudMinima}` );
+  }
   
-
 }
+
 function exigirNumeroNoNegativo(campo, valor) {
   // TODO 1B: typeof number, Number.isFinite(valor) y valor >= 0.
     
