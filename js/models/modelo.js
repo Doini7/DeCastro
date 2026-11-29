@@ -97,7 +97,7 @@ export class Producto {
 
   // Validar; si no hay stock, ErrorValidacion('stock', mensaje); si hay, restar.
   retirar(cantidad) {
-    exigirEnteroNoNegativo('cantidad', cantidad)
+    exigirEnteroPositivo('cantidad', cantidad)
     if(!this.hayStock(cantidad)) throw new ErrorValidacion('stock', "Stock insuficiente")    
     this.#stock -= cantidad;
   }
