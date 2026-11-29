@@ -273,11 +273,17 @@ export function crearProducto(registroApi) {
     }
   // Mapear name->nombre, price->precio, discount->descuento.
   const {
+    sku,
     name: nombre,
     price: precio,
+    stock,
     discount: descuento
     } = registroApi;
-  // TODO 5C: devolver Producto o ProductoRebajado según exista discount.
+  
+  // Devolver Producto o ProductoRebajado según exista discount.
+  return 'discount' in registroApi
+    ? new ProductoRebajado({ sku, nombre, precio, stock, descuento })
+    : new Producto({ sku, nombre, precio, stock });
 }
 export function construirCatalogo(registrosApi) {
   const validos = [];
