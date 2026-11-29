@@ -230,7 +230,8 @@ export class Carrito {
     }
 
     const lineas = this.#lineas.map(linea =>
-      `${linea.producto.resumen()} - Cantidad: ${linea.cantidad}`);
+        `${linea.producto.resumen()} - Cantidad: ${linea.cantidad}`
+    );
 
     return `${lineas.join('\n')} \n TOTAL: ${this.total}€`;
   }
