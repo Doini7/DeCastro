@@ -140,12 +140,13 @@ export class ProductoRebajado extends Producto {
   get descuento() { return this.#descuento; }
   
   precioConIVA() {
-    redondear(super.precioConIVA() * (1 - this.#descuento));
+    return redondear(super.precioConIVA() * (1 - this.#descuento));
+  }
+
+  resumen() {
+    return `${super.resumen()} - Descuento: ${this.#descuento}%`
   }
   
-  resumen() {
-    // TODO 3C: ampliar super.resumen() con [-15 %] (según descuento).
-  }
   toJSON() {
     // TODO 3D: devolver {...super.toJSON(), descuento: this.#descuento}.
   }
