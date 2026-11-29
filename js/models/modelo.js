@@ -193,9 +193,12 @@ export class Carrito {
 
     this.#lineas.splice(indice, 1);
   }
+  
   vaciar() {
-    // TODO 4E: dejar #lineas vacío.
+    // Dejar #lineas vacío.
+    this.#lineas = [];
   }
+  
   get lineas() {
     // TODO 4F: copia del array Y de cada registro {producto, cantidad}.
     return [];
