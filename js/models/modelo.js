@@ -1,41 +1,4 @@
-// PASO 2 · Producto
 
-
-// PASO 3 · Herencia
-export class ProductoRebajado extends Producto {
-  #descuento;
-  constructor(datos) {
-    super(datos);
-
-    const {descuento} = datos
-
-    // Validar descuento > 0 y <= CONFIG.descuentoMaximo, finito; guardar #descuento.
-    if(typeof descuento !== 'number' || !Number.isFinite(descuento) || descuento > CONFIG.descuentoMaximo || descuento <= 0) {
-      throw new ErrorValidacion("descuento", "El descuento no es valido")
-    }
-
-    this.#descuento = descuento;
-  }
-
-  get descuento() { return this.#descuento; }
-  
-  precioConIVA() {
-    return redondear(super.precioConIVA() * (1 - this.#descuento));
-  }
-
-  resumen() {
-    return `${super.resumen()} [-${this.#descuento * 100} %]`;
-  }
-
-  toJSON() {
-    return {
-        ...super.toJSON(),
-        descuento: this.#descuento
-    };
-  }
-}
-
-// PASO 4 · Carrito
 export class Carrito {
   #lineas = [];
   #buscarLinea(sku) {
