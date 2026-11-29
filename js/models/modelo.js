@@ -271,7 +271,12 @@ export function crearProducto(registroApi) {
   if (typeof registroApi !== 'object' || registroApi === null) {
         throw new ErrorValidacion("registroApi", "Registro no válido");
     }
-  // TODO 5B: mapear name->nombre, price->precio, discount->descuento.
+  // Mapear name->nombre, price->precio, discount->descuento.
+  const {
+    name: nombre,
+    price: precio,
+    discount: descuento
+    } = registroApi;
   // TODO 5C: devolver Producto o ProductoRebajado según exista discount.
 }
 export function construirCatalogo(registrosApi) {
