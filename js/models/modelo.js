@@ -222,7 +222,7 @@ export class Carrito {
       acumulador + linea.producto.precioConIVA() * linea.cantidad,0
     );
 
-    return Math.round(total * 100) / 100;
+    return redondear(total)
   }
 
   resumen() {
