@@ -236,7 +236,16 @@ export class Carrito {
     return `${lineas.join('\n')} \n TOTAL: ${this.total}€`;
   }
   confirmarCompra() {
-    // TODO 4J: si vacío, error; PASADA 1 comprobar todas las líneas.
+    // Si vacío, error; PASADA 1 comprobar todas las líneas.
+    if (this.#lineas.length === 0) {
+        throw new ErrorValidacion("carrito", "El carrito está vacío");
+    }
+
+    this.#lineas.forEach(({ producto, cantidad }) => {
+        if (!producto.hayStock(cantidad)) {
+            throw new ErrorValidacion("stock", "Stock insuficiente");
+        }
+    });
     // TODO 4K: guardar {unidades,total}; PASADA 2 retirar; vaciar y devolver resumen.
   }
 }
