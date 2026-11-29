@@ -51,7 +51,11 @@ function exigirEnteroNoNegativo(campo, valor) {
 export class Producto {
   #sku; #nombre; #precio; #stock;
   constructor({ sku, nombre, precio, stock = 0 }) {
-    // TODO 2A: comprobar PATRON_SKU.test(sku) y guardar #sku.
+    
+    // Comprobar PATRON_SKU.test(sku) y guardar #sku.
+    if (typeof sku !== 'string'||!PATRON_SKU.test(sku)) {
+      throw new ErrorValidacion('sku', "El SKU debe tener un formato AAA-0000");
+    }
     // TODO 2B: asignar this.nombre y this.precio para pasar por los setters.
     // TODO 2C: validar stock y guardar #stock.
   }
