@@ -102,9 +102,11 @@ export class Producto {
     this.#stock -= cantidad;
   }
 
+  // Redondear(precio * (1 + CONFIG.iva)).
   precioConIVA() {
-    // TODO 2I: redondear(precio * (1 + CONFIG.iva)).
+    return redondear(this.#precio * (1 + CONFIG.iva))
   }
+  
   resumen() {
     // TODO 2J: devolver texto con nombre, sku y formatearMoneda(this.precioConIVA()).
   }
