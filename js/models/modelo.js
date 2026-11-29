@@ -146,9 +146,12 @@ export class ProductoRebajado extends Producto {
   resumen() {
     return `${super.resumen()} - Descuento: ${this.#descuento}%`
   }
-  
+
   toJSON() {
-    // TODO 3D: devolver {...super.toJSON(), descuento: this.#descuento}.
+    return {
+        ...super.toJSON(),
+        descuento: this.#descuento
+    };
   }
 }
 
