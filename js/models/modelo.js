@@ -235,6 +235,7 @@ export class Carrito {
 
     return `${lineas.join('\n')} \n TOTAL: ${this.total}€`;
   }
+  
   confirmarCompra() {
     // Si vacío, error; PASADA 1 comprobar todas las líneas.
     if (this.#lineas.length === 0) {
@@ -246,7 +247,20 @@ export class Carrito {
             throw new ErrorValidacion("stock", "Stock insuficiente");
         }
     });
-    // TODO 4K: guardar {unidades,total}; PASADA 2 retirar; vaciar y devolver resumen.
+    
+    // Guardar {unidades,total}; PASADA 2 retirar; vaciar y devolver resumen.
+    const resumen = {
+        unidades: this.unidades,
+        total: this.total
+    };
+
+    this.#lineas.forEach(({ producto, cantidad }) => {
+        producto.retirar(cantidad);
+    });
+
+    this.vaciar();
+
+    return resumen;
   }
 }
 
