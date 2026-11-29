@@ -56,9 +56,13 @@ export class Producto {
     if (typeof sku !== 'string'||!PATRON_SKU.test(sku)) {
       throw new ErrorValidacion('sku', "El SKU debe tener un formato AAA-0000");
     }
+
+    // Validar stock y guardar #stock.
+    exigirEnteroNoNegativo('stock', stock);
+    
     // TODO 2B: asignar this.nombre y this.precio para pasar por los setters.
-    // TODO 2C: validar stock y guardar #stock.
   }
+
   get sku() { return this.#sku; }
   get nombre() { return this.#nombre; }
   set nombre(valor) {
