@@ -135,6 +135,8 @@ export class ProductoRebajado extends Producto {
     if(typeof descuento !== 'number' || !Number.isFinite(descuento) || descuento > CONFIG.descuentoMaximo || descuento <= 0) {
       throw new ErrorValidacion("descuento", "El descuento no es valido")
     }
+    
+    this.#descuento = descuento;
   }
 
   get descuento() { return this.#descuento; }
