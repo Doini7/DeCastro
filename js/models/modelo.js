@@ -209,17 +209,30 @@ export class Carrito {
   
   get unidades() {
     // Reduce sumando cantidades.
-    return this.#lineas.reduce(
-        (acumulador, linea) => acumulador + linea.cantidad, 0
+    return this.#lineas.reduce((acumulador, linea) => 
+      acumulador + linea.cantidad, 0
     );
   }
+
   get total() {
-    // TODO 4H: reduce con producto.precioConIVA() * cantidad y redondear.
-    return 0;
+    // Reduce con producto.precioConIVA() * cantidad y redondear.
+    const total = this.#lineas.reduce((acumulador, linea) =>
+      acumulador + linea.producto.precioConIVA() * linea.cantidad,0
+    );
+
+    return Math.round(total * 100) / 100;
   }
+
   resumen() {
-    // TODO 4I: si vacío '(carrito vacío)'; si no, líneas y TOTAL.
-    return '(carrito vacío)';
+    // Si vacío '(carrito vacío)'; si no, líneas y TOTAL.
+    if (this.#lineas.length === 0) {
+        return '(carrito vacío)';
+    }
+
+    const lineas = this.#lineas.map(linea =>
+      `${linea.producto.resumen()} - Cantidad: ${linea.cantidad}`);
+
+    return `${lineas.join('\n')} \n TOTAL: ${this.total}€`;
   }
   confirmarCompra() {
     // TODO 4J: si vacío, error; PASADA 1 comprobar todas las líneas.
