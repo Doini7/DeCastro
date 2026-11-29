@@ -88,9 +88,13 @@ export class Producto {
   hayStock(cantidad = 1) {
     return cantidad <= this.#stock
   }
+
+  // Validar entero positivo y aumentar #stock.
   reponer(cantidad) {
-    // TODO 2G: validar entero positivo y aumentar #stock.
+    exigirEnteroPositivo('cantidad', cantidad)
+    this.#stock += cantidad;
   }
+
   retirar(cantidad) {
     // TODO 2H: validar; si no hay stock, ErrorValidacion('stock', mensaje); si hay, restar.
   }
