@@ -146,7 +146,7 @@ export class ProductoRebajado extends Producto {
   }
 
   resumen() {
-    return `${super.resumen()} - Descuento: ${this.#descuento  * 100 }%`
+    return `${super.resumen()} [-${this.#descuento * 100} %]`;
   }
 
   toJSON() {
