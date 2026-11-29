@@ -69,6 +69,8 @@ export class Producto {
 
   get sku() { return this.#sku; }
   get nombre() { return this.#nombre; }
+  get precio() { return this.#precio; }
+  get stock() { return this.#stock; }
   
   // Validar con exigirTexto y guardar valor.trim().
   set nombre(valor) {
@@ -76,11 +78,12 @@ export class Producto {
     this.#nombre = valor.trim();
   }
   
-  get precio() { return this.#precio; }
+  //2E: validar ANTES de guardar.
   set precio(valor) {
-    // TODO 2E: validar ANTES de guardar.
+    exigirNumeroNoNegativo('precio', valor);
+    this.#precio = valor;
   }
-  get stock() { return this.#stock; }
+  
   hayStock(cantidad = 1) {
     // TODO 2F: devolver booleano comparando cantidad y #stock.
   }
