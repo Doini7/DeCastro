@@ -1,0 +1,433 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #10243E;
+    --navy-dark: #0A1830;
+    --orange: #E8590C;
+    --orange-dark: #C94B08;
+    --brand: #B75E05;
+    --brand-deep: #04045E;
+    --green: #2FA84F;
+    --surface: #F4F6F8;
+    --ink-soft: #4B5A6E;
+    --border: #DCE2E8;
+    --placeholder: #8A96A3;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; /* Hace que el main ocupe todo el espacio disponible entre el header y el footer */
+    display: flex;
+    padding-top: 2rem;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centra horizontalmente en la página el container */
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+main .container {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+/* HEADER */
+.header {
+    border-bottom: 3px solid var(--navy);
+}
+
+.logo a {
+    text-decoration: none;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--brand);
+}
+
+.logo a:hover {
+    color: var(--brand);
+}
+
+.logo a:hover {
+    color: var(--brand-deep);
+}
+
+.logo a .brand-sport {
+    color: var(--brand);
+}
+
+.navbar {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.navbar-list {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    align-items: center;
+}
+
+.navbar-list li a {
+    text-decoration: none;
+    color: var(--brand-deep);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.navbar-list li a:hover {
+    color: var(--brand);
+}
+
+/* CALENDARIO */
+.datetime {
+    width: 6rem;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border: 2px solid var(--navy);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+#anyo {
+    background-color: var(--navy);
+    color: white;
+    padding: 5px;
+    font-size: 11px;
+}
+
+#dia {
+    background-color: white;
+    color: var(--navy);
+    padding: 8px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#mes {
+    background-color: var(--green);
+    color: white;
+    padding: 5px;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+/* ASIDES */
+
+main .container > .aside-reactivo {
+    width: 16%;
+    flex-shrink: 0;
+}
+
+aside h2 {
+    font-size: 16px;
+    color: var(--navy);
+    border-bottom: 2px solid var(--orange);
+    display: inline-block;
+    padding-bottom: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+aside p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 0.8rem;
+}
+
+.aside-reactivo ul li {
+    list-style: none;
+    margin-bottom: 1rem;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.aside-reactivo ul li a {
+    text-decoration: none;
+    color: var(--ink-soft);
+}
+
+.aside-reactivo ul li a:hover {
+    color: var(--orange);
+}
+
+/* Contenido */
+
+.contenido-centro {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.contenido-centro h2 {
+    font-size: 28px;
+}
+
+.contenido-centro > p {
+    color: var(--ink-soft);
+    margin: 1.5rem 0rem;
+
+}
+
+/* TARJETAS DE UTILIDADES */
+.funciones-caja {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+#categorias {
+    grid-column: 1;
+}
+
+#horario {
+    grid-column: 1 / -1;
+}
+
+/* TARJETAS */
+.card-funciones {
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: white;
+}
+
+.card-funciones h2 {
+    background-color: var(--navy);
+    color: white;
+    padding: 12px;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* FORMULARIOS */
+.card-funciones form {
+    padding: 16px;
+}
+
+.input-list,
+.contacto-campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-list {
+    margin-bottom: 10px;
+}
+
+.contacto-campo {
+    margin-bottom: 1.2rem;
+}
+
+.input-list label,
+.contacto-campo label {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.input-list label {
+    margin-bottom: 6px;
+}
+
+.contacto-campo label {
+    margin-bottom: 0.4rem;
+}
+
+.input-list input,
+.input-list select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    background-color: white;
+}
+
+.contacto-campo input,
+.contacto-campo textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+}
+
+.input-list input:focus,
+.contacto-campo input:focus,
+.contacto-campo textarea:focus {
+    outline: none;
+    border: 1px solid var(--orange);
+}
+
+.input-list input::placeholder,
+.contacto-campo input::placeholder,
+.contacto-campo textarea::placeholder {
+    color: var(--placeholder);
+}
+
+.contacto-campo textarea {
+    resize: vertical;
+    min-height: 100px;
+    max-height: 300px;
+}
+
+/* BOTÓN */
+.button {
+    background-color: var(--orange);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-top: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* RESULTADO */
+.resultado {
+    margin: 15px;
+    line-height: 1.5;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.resultado p + p {
+    margin-top: 0.3rem;
+    font-weight: bold;
+    color: var(--orange);
+}
+
+/* LISTA IMC */
+.card-content {
+    padding: 16px;
+}
+
+.card-content form {
+    padding: 0;
+}
+
+.card-content .resultado {
+    margin: 15px 0;
+}
+
+.card-content ul {
+    font-size: 12px;
+    color: var(--navy);
+    list-style: none;
+}
+
+.card-content li {
+    margin-bottom: 6px;
+}
+
+.rango {
+    font-weight: bold;
+}
+
+/* HORARIO */
+#tabla-manyana,
+#tabla-tarde {
+    width: 100%;
+}
+
+#tabla-manyana p,
+#tabla-tarde p {
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin: 20px 15px 12px;
+}
+
+.tabla-horaria {
+    width: calc(100% - 30px);
+    margin: 0 15px 30px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tabla-horaria caption {
+    caption-side: top;
+    text-align: left;
+    color: var(--ink-soft);
+    font-size: 12px;
+    padding-bottom: 0.4rem;
+}
+
+.tabla-horaria th {
+    background-color: var(--navy);
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+.tabla-horaria td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: center;
+}
+
+.tabla-horaria tbody th {
+    font-weight: bold;
+    background-color: var(--surface);
+}
+
+
+
+/* FOOTER */
+footer {
+    background-color: var(--navy-dark);
+    color: white;
+    height: 8rem;
+    padding: 35px 0px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: var(--orange);
+}
+
+.mensaje-error {
+    display: none;
+    color: var(--orange);
+    font-size: 0.875rem;
+}
+
+.contacto-campo input:not(:placeholder-shown):invalid ~ .mensaje-error {
+    display: block;
+}
+
+.contacto-campo input:not(:placeholder-shown):invalid {
+    background-color: #ffe0e0;
+}
+
+.contacto-campo input:not(:placeholder-shown):valid {
+    background-color: #d9fbe0;
+}

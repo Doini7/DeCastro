@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../estilos/css.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">DeCastro <span class="brand-sport">SPORTS</span> </a>
+            </div>
+            <div>
+                <nav class="navbar">
+                    <ul class="navbar-list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="./funciones.html">Utilidades</a></li>
+                        <li><a href="./contacto.html">Contacto</a></li>
+                    </ul>
+
+                    <time class="datetime">
+                        <span id="anyo">AAAA</span>
+                        <span id="dia">--</span>
+                        <span id="mes">MES</span>
+                    </time>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <aside class="aside-reactivo">
+                <h2>Calculadoras</h2>
+                <ul>
+                    <li><a href="#imc">Calculadora de IMC</a></li>
+                    <li><a href="#fcm">Calculadora de FCM</a></li>
+                    <li><a href="#categorias">Categorías por edad</a></li>
+                    <li><a href="#horario">Horario de la asociación</a></li>
+                </ul>
+            </aside>
+
+            <article class="contenido-centro">
+                <h1>Utilidades</h1>
+                <p>Cuatro herramientas para socios y familias.</p>
+
+                <div class="funciones-caja">
+
+                    <div class="card-funciones" id="imc">
+                        <h2>Calculadora de IMC</h2>
+                        <div class="card-content">
+
+                            <form id="formulario-imc" novalidate>
+
+                                <div class="input-list">
+                                    <label for="peso">Peso (kg)</label>
+                                    <input type="number" placeholder="Ej. 68" id="peso" name="peso" min="20" max="300" step="0.1" required>
+                                </div>
+
+                                <div class="input-list">
+                                    <label for="altura">Estatura (cm)</label>
+                                    <input type="number" placeholder="Ej. 172" id="altura" name="altura" min="100" max="250" step="0.1" required>
+                                </div>
+
+                                <button type="submit" class="button">
+                                    Calcular IMC
+                                </button>
+
+                            </form>
+
+                            <div id="resultado" class="resultado">
+                                <p>Introduce tus datos y pulsa "Calcular IMC"</p>
+                            </div>
+
+                            <ul>
+                                <li data-min="0" data-max="15.99"><span class="rango">&lt;16.00</span> <span>Infrapeso (delgadez severa)</span></li>
+                                <li data-min="16" data-max="16.99"><span class="rango">16.00-16.99</span> <span>Infrapeso (delgadez moderada)</span></li>
+                                <li data-min="17" data-max="18.49"><span class="rango">17.00-18.49</span> <span>Infrapeso (delgadez aceptable)</span></li>
+                                <li data-min="18.5" data-max="24.99"><span class="rango">18.50-24.99</span> <span>Peso normal</span></li>
+                                <li data-min="25" data-max="29.99"><span class="rango">25.00-29.99</span> <span>Sobrepeso</span></li>
+                                <li data-min="30" data-max="34.99"><span class="rango">30.00-34.99</span> <span>Obeso (Tipo I)</span></li>
+                                <li data-min="35" data-max="40"><span class="rango">35.00-40.00</span> <span>Obeso (Tipo II)</span></li>
+                                <li data-min="40.01" data-max="999"><span class="rango">&gt;40.00</span> <span>Obeso (Tipo III)</span></li>
+                            </ul>
+
+                        </div>
+                    </div>
+
+
+                    <div class="card-funciones" id="fcm">
+                        <h2>Frecuencia Cardíaca Máxima</h2>
+                        <div class="card-content">
+
+                            <form id="formulario-fcm" novalidate>
+
+                                <div class="input-list">
+                                    <label for="edad">Edad (años)</label>
+                                    <input type="number" placeholder="Ej. 30" id="edad" name="edad" min="5" max="100" required>
+                                </div>
+
+                                <div class="input-list">
+                                    <label for="sexo">Sexo</label>
+                                    <select id="sexo" name="sexo" required>
+                                        <option value="">Selecciona una opción</option>
+                                        <option value="hombre">Hombre</option>
+                                        <option value="mujer">Mujer</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="button">
+                                    Calcular FCM
+                                </button>
+
+                            </form>
+
+                            <div id="resultado-fcm" class="resultado">
+                                <p>Introduce tu edad y pulsa "Calcular FCM"</p>
+                            </div>
+
+                            <ul>
+                                <li><span class="lista-guia">Zona de recuperación (60% - 70%)</span></li>
+                                <li><span class="lista-guia">Zona de aerobica (70% - 80%)</span></li>
+                                <li><span class="lista-guia">Zona de anaerobica (80% - 90%)</span></li>
+                                <li><span class="lista-guia">Linea roja (90% - 100%)</span></li>
+                            </ul>
+
+                        </div>
+                    </div>
+
+
+                    <div class="card-funciones" id="categorias">
+                        <h2>Categoria por edad</h2>
+                        <div class="card-content">
+
+                            <form id="formulario-categorias" novalidate>
+
+                                <div class="input-list">
+                                    <label for="edad-categoria">Edad (años)</label>
+                                    <input type="number" placeholder="Ej. 11" id="edad-categoria" name="edad-categoria" min="5" max="100" step="1" required>
+                                </div>
+
+                                <button type="submit" class="button">
+                                    Ver categoría
+                                </button>
+
+                            </form>
+
+                            <div id="resultado-categoria" class="resultado">
+                                <p>Introduce tu edad y pulsa "Ver categoría"</p>
+                            </div>
+
+                            <ul>
+                                <li><span>5 - 8 años: Prebenjamín</span></li>
+                                <li><span>8 - 10 años: Benjamín</span></li>
+                                <li><span>10 - 12 años: Alevín</span></li>
+                                <li><span>12 - 14 años: Infantil</span></li>
+                                <li><span>14 - 16 años: Cadete</span></li>
+                                <li><span>16 - 18 años: Juvenil</span></li>
+                                <li><span>18 años en adelante: Sénior</span></li>
+                            </ul>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="card-funciones">
+                    <h2>Horario de la asociación</h2>
+                    <div>
+                        <div id="tabla-manyana">
+                            <p><strong>Mañana</strong> (9:00 - 15:00, lunes a viernes)</p>
+                        </div>
+
+                        <div id="tabla-tarde">
+                            <p><strong>Tarde</strong> (16:00 - 21:00, lunes a domingo)</p>
+                        </div>
+                    </div>
+                </div>
+
+            </article>
+
+            <aside class="aside-reactivo">
+                <h2>¿Sabías que...?</h2>
+                <p>El IMC no distingue entre masa muscular y masa grasa</p>
+                <p>La FCM es orientativa, no un valor médico exacto.</p>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Asociacion Deportiva DeCastro SPORTS.</strong></p>
+            <p>Web desarrollada por: Doinier Oscar Hernández Rodríguez</p>
+            <p><strong><a href="./aviso.html" data-popup="./aviso.html">Aviso legal</a></strong></p>
+        </div>
+    </footer>
+
+    <script src="../scripts/fecha.js"></script>
+    <script src="../scripts/funciones.js"></script>
+    <script src="../scripts/tabla.js"></script>
+    <script src="../scripts/popup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../estilos/css.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">DeCastro <span class="brand-sport">SPORTS</span> </a>   
+            </div>
+            <div>
+                <nav class="navbar">
+                    <ul class="navbar-list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="./funciones.html">Utilidades</a></li>
+                        <li><a href="./contacto.html">Contacto</a></li>
+                    </ul>
+
+                    <time class="datetime">
+                        <span id="anyo">AAAA</span>
+                        <span id="dia">--</span>
+                        <span id="mes">MES</span>
+                    </time>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <aside class="aside-reactivo">
+                <h2>Dirección</h2>
+                <p>Polideportivo Municipal</p>
+                <p>Calle del Deporte, 4</p>
+                <p>Horario oficina: 17:00-20:00</p>
+            </aside>
+
+            <article class="contenido-centro contenido-centro-estrecho">
+                <h1>Contacta con nosotros</h1>
+                <p>Resolvemos dudas sobre inscripciones, categorías y horarios.</p>
+                <form action="#" method="post">
+                    <div class="contacto-campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required aria-describedby="error-nombre" aria-invalid="false">
+                        <span id="error-nombre" class="mensaje-error" aria-live="polite">Introduce tu nombre</span>
+                    </div>
+
+                    <div class="contacto-campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="tu@correo.com" required aria-describedby="error-mail" aria-invalid="false">
+                        <span id="error-mail" class="mensaje-error" aria-live="polite">Introduce un correo electrónico válido</span>
+                    </div>
+
+                    <div class="contacto-campo">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Escribe tu consulta" rows="5" required aria-describedby="error-mensaje" aria-invalid="false"></textarea>
+                        <span id="error-mensaje" class="mensaje-error" aria-live="polite">Introduce un mensaje</span>
+                    </div>
+                    <button type="submit" class="button" id="boton-enviar">Enviar</button>
+                </form>
+            </article>
+
+            <aside class="aside-reactivo">
+                <h2>Redes sociales</h2>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Asociacion Deportiva DeCastro SPORTS.</strong></p>
+            <p>Web desarrollada por: Doinier Oscar Hernández Rodríguez</p>
+            <p><strong><a href="./aviso.html" data-popup="./aviso.html">Aviso legal</a></strong></p>
+        </div>
+    </footer>
+    
+    <script src="../scripts/fecha.js"></script>
+    <script src="../scripts/formulario.js"></script>
+    <script src="../scripts/popup.js"></script>
+
+</body>
+</html>
