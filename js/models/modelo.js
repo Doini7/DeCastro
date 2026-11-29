@@ -308,7 +308,7 @@ export function construirCatalogo(registrosApi) {
         if (error instanceof ErrorValidacion) {
             rechazados.push({
                 indice,
-                sku: registro?.sku,
+                sku: registro?.sku ?? "(sin sku)",
                 motivo: error.message
             });
         } else {
