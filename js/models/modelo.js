@@ -169,11 +169,18 @@ export class Carrito {
         throw new ErrorValidacion("producto", "Producto no válido");
     }
 
-    if (!exigirEnteroPositivo(cantidad)) {
-        throw new ErrorValidacion("cantidad", "Cantidad no válida");
+    exigirEnteroPositivo("cantidad", cantidad);
+
+    // Sumar cantidad existente, comprobar stock TOTAL, actualizar o push.
+    const linea = this.#buscarLinea(producto.sku);
+
+    const cantidadTotal = (linea ? linea.cantidad : 0) + cantidad;
+
+    if (!producto.hayStock(cantidadTotal)) {
+        throw new ErrorValidacion("stock", "Stock insuficiente");
     }
-    
-    // TODO 4C: sumar cantidad existente, comprobar stock TOTAL, actualizar o push.
+
+    linea ? linea.cantidad = cantidadTotal : this.#lineas.push({ producto, cantidad });
   }
   quitar(sku) {
     // TODO 4D: findIndex y splice; si no existe, ErrorValidacion('sku', mensaje).
