@@ -235,7 +235,7 @@ export class Carrito {
 
     return `${lineas.join('\n')} \n TOTAL: ${this.total}€`;
   }
-  
+
   confirmarCompra() {
     // Si vacío, error; PASADA 1 comprobar todas las líneas.
     if (this.#lineas.length === 0) {
@@ -266,7 +266,11 @@ export class Carrito {
 
 // PASO 5 · Datos API
 export function crearProducto(registroApi) {
-  // TODO 5A: validar que sea objeto no null.
+  
+  // Validar que sea objeto no null.
+  if (typeof registroApi !== 'object' || registroApi === null) {
+        throw new ErrorValidacion("registroApi", "Registro no válido");
+    }
   // TODO 5B: mapear name->nombre, price->precio, discount->descuento.
   // TODO 5C: devolver Producto o ProductoRebajado según exista discount.
 }
