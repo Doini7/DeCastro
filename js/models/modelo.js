@@ -38,11 +38,13 @@ function exigirEnteroPositivo(campo, valor) {
   }
 }
 
+// 1D: Number.isInteger(valor) y valor >= 0.
 function exigirEnteroNoNegativo(campo, valor) {
-  // TODO 1D: Number.isInteger(valor) y valor >= 0.
+  if(!Number.isInteger(valor) || valor < 0) {
+    throw new ErrorValidacion(campo, `${campo} debe ser entero >= 0`);
+  }
     
 }
-
 
 
 // PASO 2 · Producto
