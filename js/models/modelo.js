@@ -198,10 +198,13 @@ export class Carrito {
     // Dejar #lineas vacío.
     this.#lineas = [];
   }
-  
+
   get lineas() {
-    // TODO 4F: copia del array Y de cada registro {producto, cantidad}.
-    return [];
+    // Copia del array Y de cada registro {producto, cantidad}.
+    return this.#lineas.map(({ producto, cantidad }) => ({
+        producto,
+        cantidad
+    }));
   }
   get unidades() {
     // TODO 4G: reduce sumando cantidades.
