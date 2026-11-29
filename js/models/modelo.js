@@ -23,17 +23,21 @@ function exigirTexto(campo, valor, longitudMinima = 2) {
   
 }
 
+//  1B: typeof number, Number.isFinite(valor) y valor >= 0.
 function exigirNumeroNoNegativo(campo, valor) {
-  // TODO 1B: typeof number, Number.isFinite(valor) y valor >= 0.
-    
+  if (typeof valor !== 'number'|| !Number.isFinite(valor) || valor < 0 ) {
+    throw new ErrorValidacion(campo, `${campo} el valor deber ser un número >= 0`);
+  }
 }
 
 
+// 1C: Number.isInteger(valor) y valor > 0.
 function exigirEnteroPositivo(campo, valor) {
-  // TODO 1C: Number.isInteger(valor) y valor > 0.
-  
-
+  if (!Number.isInteger(valor) || valor <= 0){
+      throw new ErrorValidacion(campo, `${campo} debe ser entero > 0`);
+  }
 }
+
 function exigirEnteroNoNegativo(campo, valor) {
   // TODO 1D: Number.isInteger(valor) y valor >= 0.
     
