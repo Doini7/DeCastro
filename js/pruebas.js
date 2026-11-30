@@ -19,15 +19,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import {
-  CONFIG,
-  Carrito,
-  ErrorValidacion,
-  Producto,
-  ProductoRebajado,
-  construirCatalogo,
-  crearProducto,
-} from "./models/modelo.js";
+import { CONFIG, ErrorValidacion } from "./utils/validations.js";
+import { Producto } from "./models/producto.js";
+import { ProductoRebajado } from "./models/productoRebajado.js";
+import { Carrito } from "./models/carrito.js";
+import { construirCatalogo, crearProducto } from "./service/catalogo.js";
 import { DATOS_API } from "./models/datos.js";
 
 // Fábricas de apoyo: evitan repetir los mismos datos en cada prueba.

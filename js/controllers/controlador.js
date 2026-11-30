@@ -30,7 +30,7 @@
  *         → mensaje de éxito  o  ErrorValidacion → Vista.mostrarEstado
  *         → Controlador.#repintar → Vista.pintarCatalogo / pintarCarrito
  */
-import { ErrorValidacion, formatearMoneda } from "../modelo/modelo.js";
+import { ErrorValidacion, formatearMoneda } from "../utils/validations.js";
 
 export class Controlador {
   #catalogo;

@@ -24,7 +24,7 @@
  *  Es la misma idea que en Angular: el componente (plantilla) emite eventos y
  *  la lógica vive en otra parte.
  */
-import { formatearMoneda } from "../modelo/modelo.js";
+import { formatearMoneda } from "../utils/validations.js";
 import { $, el } from "../utils/dom.js";
 
 export class Vista {

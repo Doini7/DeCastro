@@ -31,10 +31,11 @@
  *    · necesita servirse por http (Live Server de VS Code, o `npx serve`):
  *      abierto con doble clic (file://) el navegador bloquea los imports.
  */
-import { Carrito, construirCatalogo } from "./modelo/modelo.js";
-import { DATOS_API } from "./modelo/datos.js";
-import { Vista } from "./vista/vista.js";
-import { Controlador } from "./controlador/controlador.js";
+import { Carrito } from "./models/carrito.js";
+import { construirCatalogo } from "./service/catalogo.js";
+import { DATOS_API } from "./models/datos.js";
+import { Vista } from "./views/vista.js";
+import { Controlador } from "./controllers/controlador.js";
 import { ejecutarDemostracion } from "./demo.js";
 
 // 1) Datos y modelo. Cuando lleguemos a fetch() (Temas 4+5) este paso será

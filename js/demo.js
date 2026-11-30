@@ -11,7 +11,9 @@
  *  construidos) en lugar de crearlo él: otra aplicación de la inyección de
  *  dependencias.
  */
-import { Carrito, Producto, ProductoRebajado } from "./modelo/modelo.js";
+import { Producto } from "./models/producto.js";
+import { ProductoRebajado } from "./models/productoRebajado.js";
+import { Carrito } from "./models/carrito.js";
 import { intentar } from "./utils/consola.js";
 
 export function ejecutarDemostracion({ catalogo, rechazados }) {
