@@ -1,4 +1,4 @@
-function abrirVentanaEmergente(url) {
+export function abrirVentanaEmergente(url) {
     const caracteristicas = "width=420,height=400,toolbar=no,menubar=no,location=no," +"scrollbars=no,resizable=no";
 
     const ventana = window.open(url, "_blank", caracteristicas);

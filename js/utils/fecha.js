@@ -1,9 +1,9 @@
-const MESES = [
+export const MESES = [
     "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
     "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
 ];
 
-function mostrarFecha() {
+export function mostrarFecha() {
     const dia = document.getElementById("dia");
     const mes = document.getElementById("mes");
     const anyo = document.getElementById("anyo");

@@ -1,13 +1,4 @@
-function generarFranjasHorarias(horaInicio, horaFin, intervalo) {
-
-    let franjas = [];
-
-    for (let hora = horaInicio; hora < horaFin; hora += intervalo) {
-        let horaFinal = hora + intervalo;
-        franjas.push(hora + ":00-" + horaFinal + ":00");
-    }
-    return franjas;
-}
+import { generarFranjasHorarias } from "../models/horario.js";
 
 function generarTablaHoraria(id, cabeceras, franjas) {
     const contenedor = document.getElementById(id);
@@ -50,7 +41,6 @@ function generarTablaHoraria(id, cabeceras, franjas) {
 }
 
 function cerrarHora(id, dia, intervalo) {
-
     if (dia < 1) {
         return;
     }
@@ -59,7 +49,6 @@ function cerrarHora(id, dia, intervalo) {
     const filas = tabla.querySelectorAll("tbody tr");
 
     for (let fila of filas) {
-
         const hora = fila.children[0].textContent;
 
         if (hora === intervalo) {
@@ -75,13 +64,13 @@ function tablas() {
     generarTablaHoraria(
         "tabla-manyana",
         ["Hora", "Lun", "Mar", "Mié", "Jue", "Vie"],
-        franjasManyana,
+        franjasManyana
     );
 
     generarTablaHoraria(
         "tabla-tarde",
         ["Hora", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
-        franjasTarde,
+        franjasTarde
     );
 
     cerrarHora(

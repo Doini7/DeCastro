@@ -39,3 +39,33 @@ export function exigirEnteroNoNegativo(campo, valor) {
         throw new ErrorValidacion(campo, `${campo} debe ser entero >= 0`);
     }
 }
+
+// ============================================================================
+// Validaciones de formularios (PURAS: reciben el valor, devuelven el mensaje
+// de error o `null` si es correcto). NO tocan el DOM: aplicarlas con
+// setCustomValidity/reportValidity es trabajo de la vista.
+// ============================================================================
+export const PATRON_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function validarNombre(valor) {
+    return String(valor).trim().length < 3
+        ? "El nombre debe tener al menos 3 caracteres."
+        : null;
+}
+
+export function validarCorreo(valor) {
+    const texto = String(valor).trim();
+    if (texto === "") {
+        return "Introduce un correo electrónico.";
+    }
+    if (!PATRON_CORREO.test(texto)) {
+        return "Introduce un correo electrónico válido.";
+    }
+    return null;
+}
+
+export function validarMensaje(valor) {
+    return String(valor).trim().length < 10
+        ? "El mensaje debe tener al menos 10 caracteres."
+        : null;
+}
