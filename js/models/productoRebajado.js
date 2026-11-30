@@ -1,4 +1,4 @@
-import { Producto } from './Producto.js';
+import { Producto } from './producto.js';
 import { CONFIG, ErrorValidacion } from '../utils/validations.js';
 import { redondear } from '../utils/numeros.js';
 
