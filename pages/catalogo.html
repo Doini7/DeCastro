@@ -34,31 +34,33 @@
     </header>
 
   <main>
-    <div class="rejilla">
-      <section aria-labelledby="titulo-catalogo">
-        <h2 id="titulo-catalogo">Catálogo</h2>
-        <!-- Se rellena desde app.js con el modelo -->
-        <ul id="catalogo"></ul>
+    <div class="container tienda">
+      <div class="rejilla">
+        <section aria-labelledby="titulo-catalogo">
+          <h2 id="titulo-catalogo">Catálogo</h2>
+          <!-- Se rellena desde app.js con el modelo -->
+          <ul id="catalogo"></ul>
 
-        <details>
-          <summary>Registros de la API rechazados (<span id="num-rechazados">0</span>)</summary>
-          <ul id="rechazados"></ul>
-        </details>
-      </section>
+          <details>
+            <summary>Registros de la API rechazados (<span id="num-rechazados">0</span>)</summary>
+            <ul id="rechazados"></ul>
+          </details>
+        </section>
 
-      <section class="carrito" aria-labelledby="titulo-carrito">
-        <h2 id="titulo-carrito">Tu carrito</h2>
-        <ul id="lineas-carrito"></ul>
-        <p id="total">Total: 0,00 €</p>
-        <div class="acciones">
-          <button id="confirmar" type="button">Confirmar compra</button>
-          <button id="vaciar" type="button" class="boton-secundario">Vaciar carrito</button>
-        </div>
-      </section>
+        <section class="carrito" aria-labelledby="titulo-carrito">
+          <h2 id="titulo-carrito">Tu carrito</h2>
+          <ul id="lineas-carrito"></ul>
+          <p id="total">Total: 0,00 €</p>
+          <div class="acciones">
+            <button id="confirmar" type="button">Confirmar compra</button>
+            <button id="vaciar" type="button" class="boton-secundario">Vaciar carrito</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- role="status": los lectores de pantalla anuncian los cambios de este texto -->
+      <p id="estado" class="estado" role="status"></p>
     </div>
-
-    <!-- role="status": los lectores de pantalla anuncian los cambios de este texto -->
-    <p id="estado" class="estado" role="status"></p>
   </main>
 
   <!-- type="module": habilita import/export y se carga diferido (el DOM ya existe) -->
